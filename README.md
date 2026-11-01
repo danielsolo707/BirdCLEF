@@ -3,6 +3,10 @@
 Multi-label bird species classification (206 species) with a full **versioned** pipeline:
 **v1** clean SED baseline → **v2** failed recipe experiment → **v3** system upgrade (best recorded configuration).
 
+![v3 power-mel spectrogram](docs/assets/v3_power_mel_spectrogram.png)
+
+*v3 power-mel input (256×512) — one labeled training clip, Roadside Hawk (Rupornis magnirostris, label `roahaw`), rendered from the exact v3 pipeline (10 s @ 32 kHz, n_fft 2048, hop 64, n_mels 256, fmin 60 Hz, `power_to_db(ref=1.0)` at load).*
+
 | | |
 |---|---|
 | **Task** | Multi-label audio classification (206 species) |
@@ -138,6 +142,10 @@ Audio (5 s, middle crop) → log-mel 128×256 → EfficientNet-B0 SED
 | v1 | SED baseline, log-mel 128×256 | 0.8529 | (weak @ thr=0.5) | — |
 | v2 | same model + SpecAugment + heavy reweight | 0.8401 | ~0.10 | −0.013 |
 | **v3** | **full system upgrade (see above)** | **0.9694** | **~0.53** | **+0.117** |
+
+![validation macro ROC-AUC by pipeline version](docs/assets/roc_auc_version_comparison.png)
+
+*Validation macro ROC-AUC across the three versions on the single stratified 80/20 split — v3 reaches 0.9694 (**+0.1170** vs v1) while v2 regresses to 0.8401 (**−0.0128** vs v1); ROC-AUC is a ranking metric, so read it together with the F1 / PR-AUC numbers below.*
 
 - Run cards: [`results/v1/`](./results/v1/) · [`results/v2/`](./results/v2/) · [`results/v3/`](./results/v3/)  
 - Checkpoints: [`models/v1/`](./models/v1/) · [`models/v2/`](./models/v2/) · [`models/v3/`](./models/v3/)  

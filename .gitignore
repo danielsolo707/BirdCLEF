@@ -32,7 +32,9 @@ mels/
 *.npy
 
 # Local docs & notes (interview prep, solution writeups — local only)
-docs/
+docs/*
+!docs/assets/
+!docs/assets/**
 
 # Notebooks / IDE
 .ipynb_checkpoints/
